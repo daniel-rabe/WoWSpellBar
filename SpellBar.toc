@@ -1,0 +1,13 @@
+## Interface: 120100
+## Title: SpellBar
+## Notes: Plan your cooldowns on a fight timeline.
+## Author: dunek
+## Version: 0.1.0
+## SavedVariables: SpellBarDB
+
+Core.lua
+Rotation.lua
+Share.lua
+Timer.lua
+UI\Bar.lua
+UI\Editor.lua
