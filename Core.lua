@@ -7,6 +7,7 @@ local defaults = {
 	rotations = {},
 	active = 1,
 	autoStart = false,
+	minimap = { angle = 200, radius = 105, hide = false },
 	bar = { point = "CENTER", relPoint = "CENTER", x = 0, y = -180, locked = false, scale = 1 },
 }
 
@@ -144,6 +145,7 @@ eventFrame:SetScript("OnEvent", function(self, event, arg1)
 
 		ns.Timer:Init()
 		ns.Bar:Init()
+		ns.Minimap:Init()
 		self:UnregisterEvent("ADDON_LOADED")
 	end
 end)
@@ -162,6 +164,13 @@ SlashCmdList.SPELLBAR = function(msg)
 		ns.Print(ns.db.bar.locked and "bar locked" or "bar unlocked")
 	elseif msg == "edit" then
 		ns.Editor:Toggle()
+	elseif msg:match("^minimap") then
+		local radius = msg:match("^minimap%s+(%d+)$")
+		if radius then
+			ns.Minimap:SetRadius(radius)
+		else
+			ns.Minimap:Toggle()
+		end
 	elseif msg == "cursor" then
 		local spellID, raw = ns.ReadCursorSpell()
 		ns.Print("GetCursorInfo() -> %s", raw)
@@ -172,6 +181,8 @@ SlashCmdList.SPELLBAR = function(msg)
 		ns.Print("/sb start | stop — run the active rotation")
 		ns.Print("/sb cursor — report what a spell on your cursor looks like")
 		ns.Print("/sb lock — lock or unlock the bar position")
+		ns.Print("/sb minimap — show or hide the minimap button")
+		ns.Print("/sb minimap <number> — how far out it sits (default 105)")
 	else
 		-- The bar is the primary surface, so a bare /sb puts it on screen. The
 		-- editor hangs off its Edit button and /sb edit.

@@ -131,9 +131,14 @@ function Bar:Init()
 	clock:SetTextColor(unpack(COLOR_MUTED))
 	self.clock = clock
 
+	local closeBtn = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+	closeBtn:SetPoint("TOPRIGHT", -3, -3)
+	closeBtn:SetScript("OnClick", function() Bar:Close() end)
+	self.closeBtn = closeBtn
+
 	local startBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
 	startBtn:SetSize(64, 20)
-	startBtn:SetPoint("TOPRIGHT", -10, -7)
+	startBtn:SetPoint("TOPRIGHT", -34, -7)
 	startBtn:SetText("Start")
 	startBtn:SetScript("OnClick", function() ns.Timer:Toggle() end)
 	self.startBtn = startBtn
@@ -315,6 +320,15 @@ end
 
 -- Shows or hides the bar outside of a run. A run started while it is hidden
 -- shows it anyway; this only controls whether it stays up when idle.
+-- The X ends any run as well as hiding the frame. A timeline still counting
+-- down off screen would keep firing alerts nobody can see.
+function Bar:Close()
+	previewMode = false
+	if ns.Timer.running then ns.Timer:Stop("closed") end
+	self.frame:Hide()
+	ns.Print("bar hidden — /sb brings it back")
+end
+
 function Bar:Toggle()
 	if previewMode then
 		previewMode = false

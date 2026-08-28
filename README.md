@@ -2,7 +2,7 @@
 
 Plan your own cooldowns against a fight clock. Build a rotation of `time → spell`
 cues, then run it as a timeline: a playhead sweeps the bar, icons sit at their cue
-times, and a callout tells you what is next and how long you have.
+times, and the next two spells are listed underneath with countdowns.
 
 BigWigs tells you what the boss is about to do. SpellBar tells you what *you* are
 supposed to do.
@@ -17,6 +17,8 @@ supposed to do.
 | `/sb stop` | Stop the run |
 | `/sb cursor` | Report what a spell held on your cursor looks like to the addon |
 | `/sb lock` | Lock or unlock the bar so it can't be dragged |
+| `/sb minimap` | Show or hide the minimap button |
+| `/sb minimap <n>` | How far out it sits from the minimap centre (default 105) |
 | `/sb help` | List the commands |
 
 ## Building a rotation
@@ -44,14 +46,25 @@ keeps going through combat transitions.
 
 While running:
 
+- The two upcoming rows show the cue you are on and the one after it, each with
+  its own countdown. The second row is dimmed so the hierarchy is obvious.
 - The countdown turns **red** 5 seconds before a cue.
 - The icon **flashes** for the last 3 seconds.
 - Used cues go grey and dim.
-- If the next spell's own cooldown will still be running at its cue time, the bar
-  shows **"on cooldown — ready Ns late"** and outlines that icon in orange. Spells
-  with charges count as ready whenever a charge is banked.
+- If a queued spell's own cooldown will still be running at its cue time, its row
+  reads **"on cooldown, ready Ns late"** and its icon on the track is outlined in
+  orange. Both rows check independently. Spells with charges count as ready
+  whenever a charge is banked.
 
-Drag the bar to move it; the position is saved.
+Drag the bar to move it; the position is saved. The **X** in its corner hides it
+and stops any run in progress.
+
+## Minimap button
+
+Left click shows or hides the bar, right click opens the editor, drag moves it
+around the minimap edge. `/sb minimap` hides the button itself, and
+`/sb minimap <n>` changes how far out it sits — 105 suits the default retail
+minimap, other skins put their ring elsewhere.
 
 ## Sharing
 
@@ -68,6 +81,7 @@ Share.lua       export/import string encoding
 Timer.lua       run engine, combat auto-start, cooldown readiness check
 UI/Bar.lua      the running timeline
 UI/Editor.lua   the rotation editor and the share dialog
+UI/Minimap.lua  the minimap button
 ```
 
 No embedded libraries — plain Lua against the Blizzard API.

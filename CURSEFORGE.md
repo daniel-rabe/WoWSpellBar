@@ -31,10 +31,12 @@ monitor.
   between them from a dropdown on the bar itself.
 - **Share them** — export any rotation as a string, paste it in Discord, your
   teammates import it. Importing never overwrites what you already have.
+- **Stays out of the way** — a minimap button and a close button on the bar, so
+  you never have to touch a slash command if you would rather not.
 
 ## Quick start
 
-1. `/sb` to bring up the bar, then press **Edit**.
+1. Click the minimap button to bring up the bar, then press **Edit** on it.
 2. Set a name and the fight **Length** (`5:00` or `300` both work).
 3. Type a time in the **At** box, then drag a spell onto the drop target — or just
    type its name.
@@ -50,6 +52,7 @@ Drag the bar wherever you want it. Edits save when you click away; no save butto
 | `/sb edit` | Open the editor |
 | `/sb start` / `/sb stop` | Run the active rotation |
 | `/sb lock` | Lock the bar in place |
+| `/sb minimap` | Show or hide the minimap button |
 | `/sb help` | Everything above |
 
 ## Notes

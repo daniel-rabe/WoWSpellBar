@@ -11,3 +11,4 @@ Share.lua
 Timer.lua
 UI\Bar.lua
 UI\Editor.lua
+UI\Minimap.lua
